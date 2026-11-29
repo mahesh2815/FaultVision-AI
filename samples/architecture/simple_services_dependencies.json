@@ -1,0 +1,13 @@
+{
+  "services": [
+    {"id":"web","name":"Web App","type":"Load Balancer","criticality":"High"},
+    {"id":"api","name":"API Service","type":"Microservice","criticality":"High"},
+    {"id":"cache","name":"Redis Cache","type":"Cache","criticality":"Medium"},
+    {"id":"db","name":"Primary DB","type":"Database","criticality":"High"}
+  ],
+  "dependencies": [
+    {"from":"web","to":"api"},
+    {"from":"api","to":"cache"},
+    {"from":"api","to":"db"}
+  ]
+}

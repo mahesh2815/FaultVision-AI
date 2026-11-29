@@ -1,0 +1,13 @@
+{
+  "nodes": [
+    {"id":"gateway","position":{"x":360,"y":40},"data":{"name":"API Gateway","type":"API Gateway","criticality":"High","instances":2,"redundancy":true}},
+    {"id":"order","position":{"x":610,"y":180},"data":{"name":"Order Service","type":"Microservice","criticality":"High","instances":2,"redundancy":true}},
+    {"id":"payment","position":{"x":610,"y":340},"data":{"name":"Payment Service","type":"Microservice","criticality":"High","instances":2,"redundancy":true}},
+    {"id":"db","position":{"x":460,"y":500},"data":{"name":"Database","type":"Database","criticality":"High","instances":1,"redundancy":false}}
+  ],
+  "edges": [
+    {"id":"e1","source":"gateway","target":"order"},
+    {"id":"e2","source":"order","target":"payment"},
+    {"id":"e3","source":"payment","target":"db"}
+  ]
+}
